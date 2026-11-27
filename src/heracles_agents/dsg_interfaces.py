@@ -18,6 +18,7 @@ from .pipelines.codegen_utils import load_dsg, load_dsg_api_prompt
 class HeraclesDsgInterface(BaseSettings):
     dsg_interface_type: Literal["heracles"]
     uri: str
+    read_only: bool = False
     # optional number of objects to check that the right dsg is loaded
     n_object_verification: Optional[int] = None
     username: SecretStr = Field(alias="HERACLES_NEO4J_USERNAME", exclude=True)

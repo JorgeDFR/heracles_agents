@@ -1,4 +1,4 @@
-from typing import GenericAlias
+from typing import GenericAlias, get_args
 
 from plum import CovariantMeta
 from pydantic import BaseModel, ValidationError
@@ -10,7 +10,7 @@ def resolve_discriminated_union(union_type, data: dict):
     We need our resolution to match Pydantic's discriminated union resolution. They
     don't expose a function for this, so we just manually try to instantiate each member
     of the union type until one of them works."""
-    for t in union_type.__args__:
+    for t in get_args(union_type) or (union_type,):
         try:
             t(**data)
             return t

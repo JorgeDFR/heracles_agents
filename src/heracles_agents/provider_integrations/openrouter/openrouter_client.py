@@ -23,7 +23,7 @@ from openrouter.errors import (
     OpenRouterError,
 )
 
-from pydantic import Field, PrivateAttr, SecretStr
+from pydantic import AliasChoices, Field, PrivateAttr, SecretStr
 from pydantic_settings import BaseSettings
 
 from heracles_agents.exceptions import (
@@ -42,7 +42,10 @@ logger = logging.getLogger(__name__)
 class OpenRouterClientConfig(BaseSettings):
     client_type: Literal["openrouter"]
     require_parameters: bool = True
-    auth_key: SecretStr = Field(alias="HERACLES_OPENROUTER_API_KEY", exclude=True)
+    auth_key: SecretStr = Field(
+        validation_alias=AliasChoices("OPENROUTER_API_KEY", "HERACLES_OPENROUTER_API_KEY"),
+        exclude=True,
+    )
     _client: OpenRouter = PrivateAttr()
     _model_pricing_cache: dict = PrivateAttr(default_factory=dict)
 

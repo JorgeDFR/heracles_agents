@@ -1,5 +1,7 @@
 # Turn off warnings for duplicated function definitions
 # ruff: noqa: F401
+from importlib.util import find_spec
+
 import heracles_agents.pipelines.agentic_pipeline
 import heracles_agents.pipelines.feedforward_codegen_pipeline
 import heracles_agents.pipelines.feedforward_cypher_pipeline
@@ -16,6 +18,8 @@ import heracles_agents.tools.codegen_tool
 import heracles_agents.tools.cypher_query_tool
 import heracles_agents.tools.pddl_calling_tool
 import heracles_agents.tools.pddl_answer_tool
-import heracles_agents.tools.penn_integration_tool
 import heracles_agents.tools.sldp_answer_tool
 import heracles_agents.tools.visualize_objects_tool
+
+if find_spec("zmq") is not None:
+    import heracles_agents.tools.penn_integration_tool
